@@ -6,7 +6,13 @@ A console-based C++ puzzle game where players rotate and swap wire tiles on an 8
 
 - **Ayyan Amir** (`26F-0058`)
 - **Eman Javed** (`26F-0005`)
-- **Project Phase:** Phase 3 (Functions and File Handling)
+
+## Project Phases / Files
+
+| File | Phase | Description |
+| --- | --- | --- |
+| `PH2_26F-0058_AyyanAmir.cpp` | **Phase 2** (No Functions, No File Handling) | Complete Circuit Cascade game implemented entirely inside `main()` without custom functions or file I/O; top-5 high scores are tracked in memory for the current session only. |
+| `PH3_26F-0058_AyyanAmir.cpp` | **Phase 3** (Functions & File Handling) | Modularized implementation organized into functions with persistent top-5 high scores saved to and validated from `highscores.txt`. |
 
 ## Levels
 
@@ -55,19 +61,24 @@ All commands are case-insensitive and use 1-based board coordinates (`1` to `8`)
 
 ## High Scores
 
-The game persists the top **5** high scores in `highscores.txt` (player name, score, and level) with validation when loading the file.
+- **Phase 2 (`PH2_26F-0058_AyyanAmir.cpp`):** Tracks the top **5** high scores in memory during the current session only (no file I/O).
+- **Phase 3 (`PH3_26F-0058_AyyanAmir.cpp`):** Persists the top **5** high scores in `highscores.txt` (player name, score, and level) with validation when loading the file.
 
 ## Build & Run
 
-Compile with a C++ compiler such as `g++`:
+Compile either phase with a C++ compiler such as `g++`:
 
 ```bash
-g++ -std=c++17 PH3_26F-0058_AyyanAmir.cpp -o CircuitCascade
+# Phase 3 (Functions & File Handling)
+g++ -std=c++17 PH3_26F-0058_AyyanAmir.cpp -o CircuitCascade_PH3
+
+# Phase 2 (No Functions, No File Handling)
+g++ -std=c++17 PH2_26F-0058_AyyanAmir.cpp -o CircuitCascade_PH2
 ```
 
-Run the game:
+Run the compiled executable:
 
-- **Windows:** `CircuitCascade.exe`
-- **Linux/macOS:** `./CircuitCascade`
+- **Windows:** `CircuitCascade_PH3.exe` or `CircuitCascade_PH2.exe`
+- **Linux/macOS:** `./CircuitCascade_PH3` or `./CircuitCascade_PH2`
 
 > **Note:** The game uses ANSI escape codes for terminal colors and calls `system("pause")` when exiting from the main menu on Windows.
